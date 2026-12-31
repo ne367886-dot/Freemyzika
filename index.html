@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=5">
   <title>FreeMyzika</title>
 </head>
 <body>
@@ -21,12 +21,8 @@
 
     <main>
       <section class="screen active" id="homeScreen">
-        <p class="eyebrow">ТВОЯ МУЗЫКА — ТВОИ ПРАВИЛА</p>
-        <h1>Слушай<br><span>своё.</span></h1>
-        <div class="hero-card">
-          <div class="hero-orb">♫</div>
-          <div><div class="hero-title">Твоя музыкальная вселенная</div><p>Открывай независимых исполнителей и собирай свою коллекцию.</p></div>
-        </div>
+        <h1 class="search-title">Твоя музыка</h1>
+        <div class="section-heading"><h2>Недавно слушали</h2><button class="text-btn" id="clearHistory">Очистить</button></div><div id="historyList" class="track-list"></div>
         <div class="section-heading"><h2>Популярное онлайн</h2><button class="text-btn" id="reloadOnline">Обновить</button></div>
         <p class="catalog-caption">Музыка из Audius · бесплатно · нужен интернет</p><div id="trendingList" class="track-list empty-list">Загрузка каталога…</div>
         <div class="section-heading"><h2>Недавно добавленные</h2><button class="text-btn" data-go="libraryScreen">Все</button></div>
@@ -41,8 +37,8 @@
         <select id="sourceFilter" class="source-filter" aria-label="Источник музыки"><option value="all">Все музыкальные источники</option><option value="audius">Audius</option><option value="openverse">Openverse</option><option value="archive">Internet Archive</option></select><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
         <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius. MusicBrainz — отдельный справочник, не источник аудио.</div>
         <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
-        <div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
-        <section id="metadataSection" hidden><div class="section-heading"><h2>Исполнители · MusicBrainz</h2></div><p class="catalog-caption">Справочные профили. Нажми поиск, чтобы проверить наличие доступных треков, или стрелку, чтобы открыть карточку артиста.</p><div id="metadataResults" class="track-list"></div></section><div class="section-heading"><h2>В твоей библиотеке</h2></div>
+        <div id="searchStatus" class="catalog-caption" role="status"></div><div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
+        <section id="metadataSection" hidden><div class="section-heading"><h2>Исполнители · MusicBrainz</h2></div><p class="catalog-caption">Справочные профили. Нажми поиск, чтобы проверить наличие доступных треков, или стрелку, чтобы открыть карточку артиста.</p><div id="metadataResults" class="track-list"></div></section><details class="extra-source" id="scPanel"><summary>SoundCloud · ещё музыка</summary><p class="catalog-caption">Найди трек на SoundCloud, скопируй ссылку на публичную композицию или плейлист и вставь сюда. Доступность зависит от владельца записи.</p><a id="scSearch" class="text-btn" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Искать на SoundCloud ↗</a><div class="sc-input"><input id="scUrl" type="url" placeholder="https://soundcloud.com/…"><button id="scOpen" class="primary-btn">Открыть</button></div><div id="scPlayer"></div><button id="scClose" class="text-btn" hidden>Закрыть плеер</button></details><div class="section-heading"><h2>В твоей библиотеке</h2></div>
         <div id="searchResults" class="track-list empty-list"><span>Добавленные треки появятся здесь.</span></div>
       </section>
 
@@ -51,12 +47,12 @@
         <div class="library-actions"><button class="library-tile" id="favoritesTile"><span class="tile-icon pink">♥</span><b>Любимые</b><small id="favCount">0 треков</small></button><button class="library-tile" id="allTile"><span class="tile-icon green">♫</span><b>Все треки</b><small id="allCount">0 треков</small></button></div>
         <div class="section-heading"><h2 id="libraryHeading">Все треки</h2><button class="text-btn" id="newPlaylist">＋ Плейлист</button></div>
         <div id="libraryList" class="track-list empty-list"><span>Твоя коллекция пока пуста.</span></div>
-        <div id="playlistList" class="playlist-list"></div>
+        <div class="section-heading"><h2>Мои плейлисты</h2></div><div id="playlistList" class="playlist-list"></div>
       </section>
 
       <section class="screen" id="downloadsScreen">
         <p class="eyebrow">OFFLINE</p><h1>Всегда<br><span>с тобой.</span></h1>
-        <div class="offline-note"><span>↓</span><div><b>Музыка на устройстве</b><p>Импортированные файлы хранятся в этой библиотеке и доступны без интернета, пока данные сайта не удалены.</p></div></div>
+        <div class="offline-note"><span>↓</span><div><b>Музыка на устройстве</b><p>Импортированные и разрешённые скачанные файлы хранятся в этой библиотеке и доступны без интернета, пока данные сайта не удалены.</p></div></div>
         <div class="section-heading"><h2>Офлайн-треки</h2></div>
         <div id="offlineList" class="track-list empty-list"><span>Импортируй музыку — она появится здесь.</span></div>
       </section>
@@ -87,9 +83,10 @@
     <div class="player-links"><a id="playerSource" target="_blank" rel="noopener noreferrer" hidden>Источник ↗</a><a id="playerLicense" target="_blank" rel="noopener noreferrer" hidden>Лицензия ↗</a></div><div class="queue-label">ВОСПРОИЗВОДИТСЯ ИЗ ТВОЕЙ БИБЛИОТЕКИ</div>
   </div>
 
+  <dialog id="trackMenu"><div class="section-heading"><h2 id="menuTitle">Трек</h2><button id="menuClose" class="text-btn">Закрыть</button></div><div id="menuActions"></div></dialog>
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>
