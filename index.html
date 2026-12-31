@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="styles.css?v=12">
   <title>FreeMyzika</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">♫</span><span>Free<span>Myzika</span> <small class="version-number">0.9.1</small></span></div>
+      <div class="brand"><span class="brand-mark">♫</span><span>Free<span>Myzika</span> <small class="version-number">0.9.2</small></span></div>
       <button class="round-btn" id="addTop" aria-label="Добавить музыку">＋</button>
     </header>
 
@@ -36,7 +36,7 @@
         <div class="search-tabs" role="group" aria-label="Тип поиска"><button class="search-tab active" data-kind="tracks" aria-pressed="true">Треки</button><button class="search-tab" data-kind="artists" aria-pressed="false">Исполнители</button><button class="search-tab" data-kind="albums" aria-pressed="false">Альбомы</button></div>
         <label id="versionFilter" class="verified-filter"><input type="checkbox" id="hideEdited" checked> Скрывать помеченные Clean/Edited и вероятные ремиксы</label>
         <p class="catalog-caption">Справочник iTunes (каталог США, без изменения региона аккаунта) — названия и данные релизов, не аудио. E — маркировка Explicit, не гарантия отсутствия купюр. Неизвестные версии не выдаются за оригиналы.</p>
-        <details class="extra-source"><summary>Музыкальные модули и проверка</summary><p class="catalog-caption">Встроенный тестовый каталог содержит один технический трек, не коммерческую музыку. Для реального аудиокаталога подключи собственный HTTPS-сервер OpenSubsonic (например, Navidrome с поддержкой API key). Ключ не сохраняется и не отправляется Apple; сервер может журналировать URL с ключом. Используй отдельный отзывной ключ плеера.</p><button class="primary-btn" id="demoSearch">Проверить тестовый каталог</button><div class="direct-fields"><input id="serverUrl" type="url" placeholder="https://мой-сервер.example" autocomplete="off"><input id="serverKey" type="password" placeholder="Ключ плеера" autocomplete="off"></div><button class="primary-btn" id="serverConnect">Подключить и проверить сервер</button><button class="text-btn" id="serverDisconnect">Отключить</button><p class="catalog-caption" id="moduleStatus" role="status">Сервер не подключён.</p></details>
+        <details class="extra-source"><summary>Музыкальные серверы</summary><p class="catalog-caption">Подключи свой сервер OpenSubsonic или сервер, на котором тебе предоставили доступ. Публичный Navidrome Demo содержит свободную музыку для проверки, не полный коммерческий каталог. Авторизация только в памяти вкладки; сервер может журналировать параметры авторизации. Предпочитай отдельный отзывной API-ключ.</p><button class="primary-btn" id="navidromeDemo">Подключить Navidrome Demo</button><button class="text-btn" id="demoSearch">Встроенный тестовый трек</button><div class="direct-fields"><input id="serverUrl" type="url" placeholder="https://мой-сервер.example" autocomplete="off"><label for="authMode">Способ входа</label><select id="authMode"><option value="login">Логин и пароль</option><option value="key">API-ключ</option></select><input id="serverUser" placeholder="Логин" autocomplete="off"><input id="serverKey" type="password" placeholder="Пароль" autocomplete="off"></div><button class="primary-btn" id="serverConnect">Подключить и проверить сервер</button><button class="text-btn" id="serverDisconnect">Отключить</button><p class="catalog-caption" id="moduleStatus" role="status">Сервер не подключён.</p><div id="genrePanel" hidden><h3>Подборки из библиотеки сервера</h3><div class="direct-fields"><select id="genreSelect" aria-label="Жанр"><option value="">Все жанры</option></select></div><button class="primary-btn" id="genreMix">Случайная подборка</button><p class="catalog-caption" id="genreStatus" role="status">Подборки по жанрам, не персональный алгоритм.</p></div></details>
         <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К поиску</button></div>
         <div id="searchStatus" class="catalog-caption" role="status"></div><div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя и нажми «Найти».</div>
         <div class="section-heading"><h2>В твоей библиотеке</h2></div>
@@ -90,8 +90,8 @@
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="catalog.js?v=11"></script>
-  <script src="audio-providers.js?v=11"></script>
-  <script src="app.js?v=11"></script>
+  <script src="catalog.js?v=12"></script>
+  <script src="audio-providers.js?v=12"></script>
+  <script src="app.js?v=12"></script>
 </body>
 </html>
