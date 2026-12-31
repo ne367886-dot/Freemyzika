@@ -9,13 +9,13 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
   <title>FreeMyzika</title>
 </head>
 <body>
   <div class="app-shell">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">♫</span><span>Free<span>Myzika</span></span></div>
+      <div class="brand"><span class="brand-mark">♫</span><span>Free<span>Myzika</span> <small class="version-number">0.7</small></span></div>
       <button class="round-btn" id="addTop" aria-label="Добавить музыку">＋</button>
     </header>
 
@@ -34,12 +34,9 @@
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Название или исполнитель"></label>
         <div class="section-heading"><h2>В интернете</h2><button class="text-btn" id="searchOnline">Найти</button></div>
         <div class="search-tabs" role="group" aria-label="Тип поиска"><button class="search-tab active" data-kind="tracks" aria-pressed="true">Треки</button><button class="search-tab" data-kind="artists" aria-pressed="false">Исполнители</button></div>
-        <label id="versionFilter" class="verified-filter"><input type="checkbox" id="hideEdited" checked> Скрывать помеченные цензурированные версии</label><p id="versionHint" class="catalog-caption">Explicit — отметка источника о ненормативной лексике, не гарантия оригинальной записи. Без отметки версия неизвестна.</p><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
+        <label id="versionFilter" class="verified-filter"><input type="checkbox" id="hideEdited" checked> Скрывать помеченные цензурированные версии</label><p id="versionHint" class="catalog-caption">Explicit — отметка источника о ненормативной лексике, не гарантия оригинальной записи. Без отметки версия неизвестна.</p><label class="verified-filter" id="downloadFilter"><input type="checkbox" id="onlyDownloadable"> Только доступные для скачивания (Audius)</label><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
         <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius.</div>
-        <div class="external-catalogs"><h2>Другие музыкальные сервисы <small>0.6</small></h2>
-<p class="catalog-caption">Поиск открывается на сайте выбранного сервиса. Доступ, реклама и версии песен зависят от него.</p>
-<details class="extra-source" id="yaPanel" open><summary>Яндекс Музыка · поиск и виджет</summary><p class="catalog-caption">Вставь ссылку на трек из Яндекс Музыки (Поделиться → Скопировать ссылку). Виджет может проигрывать только отрывок или требовать вход.</p><a id="yaSearch" class="provider-link" href="https://music.yandex.ru/" target="_blank" rel="noopener noreferrer">Искать в Яндекс Музыке ↗</a><div class="sc-input"><input id="yaUrl" type="url" placeholder="Ссылка на трек" aria-label="Ссылка на трек Яндекс Музыки"><button id="yaOpen" class="primary-btn">Открыть</button></div><p id="yaStatus" class="catalog-caption" role="status"></p><div id="yaPlayer"></div><a id="yaOriginal" class="text-btn" target="_blank" rel="noopener noreferrer" hidden>Открыть в Яндекс Музыке ↗</a><button id="yaClose" class="text-btn" hidden>Закрыть плеер</button></details>
-<details class="extra-source" id="vkPanel" open><summary>VK Музыка · внешний поиск</summary><p class="catalog-caption">Поиск открывается в ВКонтакте. Если запрос не перенесён, введи его в разделе «Музыка». Встроенное воспроизведение пока недоступно.</p><a id="vkSearch" class="provider-link" href="https://vk.com/audio" target="_blank" rel="noopener noreferrer">Искать в VK Музыке ↗</a><a class="text-btn" href="https://music.vk.com/" target="_blank" rel="noopener noreferrer">Открыть сайт VK Музыки ↗</a></details></div><div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
+        <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
         <div id="searchStatus" class="catalog-caption" role="status"></div><div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
         <details class="extra-source" id="scPanel" open><summary>SoundCloud · поиск и встроенный плеер</summary><p class="catalog-caption">Найди трек на SoundCloud, скопируй ссылку на публичную композицию или плейлист и вставь сюда. Доступность зависит от владельца записи.</p><a id="scSearch" class="text-btn" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Искать на SoundCloud ↗</a><div class="sc-input"><input id="scUrl" type="url" placeholder="https://soundcloud.com/…"><button id="scOpen" class="primary-btn">Открыть</button></div><div id="scPlayer"></div><button id="scClose" class="text-btn" hidden>Закрыть плеер</button></details><div class="section-heading"><h2>В твоей библиотеке</h2></div>
         <div id="searchResults" class="track-list empty-list"><span>Добавленные треки появятся здесь.</span></div>
@@ -56,6 +53,8 @@
       <section class="screen" id="downloadsScreen">
         <p class="eyebrow">OFFLINE</p><h1>Всегда<br><span>с тобой.</span></h1>
         <div class="offline-note"><span>↓</span><div><b>Музыка на устройстве</b><p>Импортированные и разрешённые скачанные файлы хранятся в этой библиотеке и доступны без интернета, пока данные сайта не удалены.</p></div></div>
+        <div class="section-heading"><h2>Добавить по ссылке</h2></div>
+        <details class="extra-source" id="directPanel"><summary>Прямая ссылка на аудиофайл</summary><p class="catalog-caption">Для собственных файлов или записей, которые разрешено скачивать. Нужна прямая HTTPS-ссылка на аудио, а не страница песни. Сервер должен разрешать загрузку из браузера.</p><div class="direct-fields"><input id="directUrl" type="url" placeholder="https://…/song.mp3" aria-label="Прямая ссылка на аудио"><input id="directTitle" placeholder="Название (необязательно)"><input id="directArtist" placeholder="Исполнитель (необязательно)"></div><label class="verified-filter"><input type="checkbox" id="directConsent"> У меня есть право сохранить этот файл</label><button class="primary-btn" id="directSave" disabled>Скачать в медиатеку</button><p class="catalog-caption" id="directStatus" role="status"></p></details>
         <div class="section-heading"><h2>Офлайн-треки</h2></div>
         <div id="offlineList" class="track-list empty-list"><span>Импортируй музыку — она появится здесь.</span></div>
       </section>
@@ -90,6 +89,6 @@
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js?v=7"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>
