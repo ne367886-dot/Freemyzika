@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <title>FreeMyzika</title>
 </head>
 <body>
@@ -36,7 +36,10 @@
         <div class="search-tabs" role="group" aria-label="Тип поиска"><button class="search-tab active" data-kind="tracks" aria-pressed="true">Треки</button><button class="search-tab" data-kind="artists" aria-pressed="false">Исполнители</button></div>
         <label id="versionFilter" class="verified-filter"><input type="checkbox" id="hideEdited" checked> Скрывать помеченные цензурированные версии</label><p id="versionHint" class="catalog-caption">Explicit — отметка источника о ненормативной лексике, не гарантия оригинальной записи. Без отметки версия неизвестна.</p><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
         <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius.</div>
-        <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
+        <div class="external-catalogs"><h2>Другие музыкальные сервисы <small>0.6</small></h2>
+<p class="catalog-caption">Поиск открывается на сайте выбранного сервиса. Доступ, реклама и версии песен зависят от него.</p>
+<details class="extra-source" id="yaPanel" open><summary>Яндекс Музыка · поиск и виджет</summary><p class="catalog-caption">Вставь ссылку на трек из Яндекс Музыки (Поделиться → Скопировать ссылку). Виджет может проигрывать только отрывок или требовать вход.</p><a id="yaSearch" class="provider-link" href="https://music.yandex.ru/" target="_blank" rel="noopener noreferrer">Искать в Яндекс Музыке ↗</a><div class="sc-input"><input id="yaUrl" type="url" placeholder="Ссылка на трек" aria-label="Ссылка на трек Яндекс Музыки"><button id="yaOpen" class="primary-btn">Открыть</button></div><p id="yaStatus" class="catalog-caption" role="status"></p><div id="yaPlayer"></div><a id="yaOriginal" class="text-btn" target="_blank" rel="noopener noreferrer" hidden>Открыть в Яндекс Музыке ↗</a><button id="yaClose" class="text-btn" hidden>Закрыть плеер</button></details>
+<details class="extra-source" id="vkPanel" open><summary>VK Музыка · внешний поиск</summary><p class="catalog-caption">Поиск открывается в ВКонтакте. Если запрос не перенесён, введи его в разделе «Музыка». Встроенное воспроизведение пока недоступно.</p><a id="vkSearch" class="provider-link" href="https://vk.com/audio" target="_blank" rel="noopener noreferrer">Искать в VK Музыке ↗</a><a class="text-btn" href="https://music.vk.com/" target="_blank" rel="noopener noreferrer">Открыть сайт VK Музыки ↗</a></details></div><div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
         <div id="searchStatus" class="catalog-caption" role="status"></div><div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
         <details class="extra-source" id="scPanel" open><summary>SoundCloud · поиск и встроенный плеер</summary><p class="catalog-caption">Найди трек на SoundCloud, скопируй ссылку на публичную композицию или плейлист и вставь сюда. Доступность зависит от владельца записи.</p><a id="scSearch" class="text-btn" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Искать на SoundCloud ↗</a><div class="sc-input"><input id="scUrl" type="url" placeholder="https://soundcloud.com/…"><button id="scOpen" class="primary-btn">Открыть</button></div><div id="scPlayer"></div><button id="scClose" class="text-btn" hidden>Закрыть плеер</button></details><div class="section-heading"><h2>В твоей библиотеке</h2></div>
         <div id="searchResults" class="track-list empty-list"><span>Добавленные треки появятся здесь.</span></div>
@@ -87,6 +90,6 @@
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js?v=6"></script>
+  <script src="app.js?v=7"></script>
 </body>
 </html>
