@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <title>FreeMyzika</title>
 </head>
 <body>
@@ -24,7 +24,7 @@
         <h1 class="search-title">Твоя музыка</h1>
         <div class="section-heading"><h2>Недавно слушали</h2><button class="text-btn" id="clearHistory">Очистить</button></div><div id="historyList" class="track-list"></div>
         <div class="section-heading"><h2>Популярное онлайн</h2><button class="text-btn" id="reloadOnline">Обновить</button></div>
-        <p class="catalog-caption">Музыка из Audius · бесплатно · нужен интернет</p><div id="trendingList" class="track-list empty-list">Загрузка каталога…</div>
+        <p class="catalog-caption">Audius · бесплатные доступные записи · нужен интернет</p><div id="trendingList" class="track-list empty-list">Загрузка каталога…</div>
         <div class="section-heading"><h2>Недавно добавленные</h2><button class="text-btn" data-go="libraryScreen">Все</button></div>
         <div id="recentList" class="track-list empty-list"><div class="empty-icon">♫</div><b>Здесь пока тихо</b><span>Добавь свои аудиофайлы, чтобы начать.</span><button class="primary-btn" id="addFirst">Добавить музыку</button></div>
       </section>
@@ -34,11 +34,11 @@
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Название или исполнитель"></label>
         <div class="section-heading"><h2>В интернете</h2><button class="text-btn" id="searchOnline">Найти</button></div>
         <div class="search-tabs" role="group" aria-label="Тип поиска"><button class="search-tab active" data-kind="tracks" aria-pressed="true">Треки</button><button class="search-tab" data-kind="artists" aria-pressed="false">Исполнители</button></div>
-        <select id="sourceFilter" class="source-filter" aria-label="Источник музыки"><option value="all">Все музыкальные источники</option><option value="audius">Audius</option><option value="openverse">Openverse</option><option value="archive">Internet Archive</option></select><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
-        <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius. MusicBrainz — отдельный справочник, не источник аудио.</div>
+        <label id="versionFilter" class="verified-filter"><input type="checkbox" id="hideEdited" checked> Скрывать помеченные цензурированные версии</label><p id="versionHint" class="catalog-caption">Explicit — отметка источника о ненормативной лексике, не гарантия оригинальной записи. Без отметки версия неизвестна.</p><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
+        <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius.</div>
         <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
         <div id="searchStatus" class="catalog-caption" role="status"></div><div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
-        <section id="metadataSection" hidden><div class="section-heading"><h2>Исполнители · MusicBrainz</h2></div><p class="catalog-caption">Справочные профили. Нажми поиск, чтобы проверить наличие доступных треков, или стрелку, чтобы открыть карточку артиста.</p><div id="metadataResults" class="track-list"></div></section><details class="extra-source" id="scPanel"><summary>SoundCloud · ещё музыка</summary><p class="catalog-caption">Найди трек на SoundCloud, скопируй ссылку на публичную композицию или плейлист и вставь сюда. Доступность зависит от владельца записи.</p><a id="scSearch" class="text-btn" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Искать на SoundCloud ↗</a><div class="sc-input"><input id="scUrl" type="url" placeholder="https://soundcloud.com/…"><button id="scOpen" class="primary-btn">Открыть</button></div><div id="scPlayer"></div><button id="scClose" class="text-btn" hidden>Закрыть плеер</button></details><div class="section-heading"><h2>В твоей библиотеке</h2></div>
+        <details class="extra-source" id="scPanel" open><summary>SoundCloud · поиск и встроенный плеер</summary><p class="catalog-caption">Найди трек на SoundCloud, скопируй ссылку на публичную композицию или плейлист и вставь сюда. Доступность зависит от владельца записи.</p><a id="scSearch" class="text-btn" href="https://soundcloud.com/search" target="_blank" rel="noopener noreferrer">Искать на SoundCloud ↗</a><div class="sc-input"><input id="scUrl" type="url" placeholder="https://soundcloud.com/…"><button id="scOpen" class="primary-btn">Открыть</button></div><div id="scPlayer"></div><button id="scClose" class="text-btn" hidden>Закрыть плеер</button></details><div class="section-heading"><h2>В твоей библиотеке</h2></div>
         <div id="searchResults" class="track-list empty-list"><span>Добавленные треки появятся здесь.</span></div>
       </section>
 
@@ -87,6 +87,6 @@
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js?v=5"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>
