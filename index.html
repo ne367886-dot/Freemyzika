@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <title>FreeMyzika</title>
 </head>
 <body>
@@ -38,11 +38,11 @@
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Название или исполнитель"></label>
         <div class="section-heading"><h2>В интернете</h2><button class="text-btn" id="searchOnline">Найти</button></div>
         <div class="search-tabs" role="group" aria-label="Тип поиска"><button class="search-tab active" data-kind="tracks" aria-pressed="true">Треки</button><button class="search-tab" data-kind="artists" aria-pressed="false">Исполнители</button></div>
-        <label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили</label>
-        <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius.</div>
+        <select id="sourceFilter" class="source-filter" aria-label="Источник музыки"><option value="all">Все музыкальные источники</option><option value="audius">Audius</option><option value="openverse">Openverse</option><option value="archive">Internet Archive</option></select><label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили Audius</label>
+        <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius. MusicBrainz — отдельный справочник, не источник аудио.</div>
         <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
         <div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
-        <div class="section-heading"><h2>В твоей библиотеке</h2></div>
+        <section id="metadataSection" hidden><div class="section-heading"><h2>Исполнители · MusicBrainz</h2></div><p class="catalog-caption">Справочные профили. Нажми поиск, чтобы проверить наличие доступных треков, или стрелку, чтобы открыть карточку артиста.</p><div id="metadataResults" class="track-list"></div></section><div class="section-heading"><h2>В твоей библиотеке</h2></div>
         <div id="searchResults" class="track-list empty-list"><span>Добавленные треки появятся здесь.</span></div>
       </section>
 
@@ -84,12 +84,12 @@
     <div class="timeline"><input id="seek" type="range" min="0" max="1000" value="0"><div><span id="currentTime">0:00</span><span id="totalTime">0:00</span></div></div>
     <div class="player-controls"><button id="shuffle" class="sub-control">⤨</button><button id="previous" class="skip-control">|◀</button><button id="playPause" class="play-control">▶</button><button id="next" class="skip-control">▶|</button><button id="repeat" class="sub-control">↻</button></div>
     <div class="volume-row"><span>◖</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85"><span>◗</span></div>
-    <div class="queue-label">ВОСПРОИЗВОДИТСЯ ИЗ ТВОЕЙ БИБЛИОТЕКИ</div>
+    <div class="player-links"><a id="playerSource" target="_blank" rel="noopener noreferrer" hidden>Источник ↗</a><a id="playerLicense" target="_blank" rel="noopener noreferrer" hidden>Лицензия ↗</a></div><div class="queue-label">ВОСПРОИЗВОДИТСЯ ИЗ ТВОЕЙ БИБЛИОТЕКИ</div>
   </div>
 
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
