@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="FreeMyzika">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="icon-192.png">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
   <title>FreeMyzika</title>
 </head>
 <body>
@@ -34,9 +34,13 @@
       </section>
 
       <section class="screen" id="searchScreen">
-        <p class="eyebrow">ПОИСК</p><h1>Найди<br><span>свой звук.</span></h1>
+        <h1 class="search-title">Поиск</h1>
         <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Название или исполнитель"></label>
         <div class="section-heading"><h2>В интернете</h2><button class="text-btn" id="searchOnline">Найти</button></div>
+        <div class="search-tabs" role="group" aria-label="Тип поиска"><button class="search-tab active" data-kind="tracks" aria-pressed="true">Треки</button><button class="search-tab" data-kind="artists" aria-pressed="false">Исполнители</button></div>
+        <label id="verifiedFilter" class="verified-filter" hidden><input type="checkbox" id="onlyVerified"> Только подтверждённые профили</label>
+        <div id="artistHint" class="catalog-caption" hidden>Подтверждённый профиль не гарантирует права на каждый трек. Не все артисты присутствуют в Audius.</div>
+        <div id="artistBack" class="section-heading" hidden><button class="text-btn" id="backToArtists">‹ К исполнителям</button><a class="text-btn" id="artistSource" target="_blank" rel="noopener noreferrer">Audius ↗</a></div>
         <div id="onlineResults" class="track-list empty-list">Введи название песни или исполнителя.</div>
         <div class="section-heading"><h2>В твоей библиотеке</h2></div>
         <div id="searchResults" class="track-list empty-list"><span>Добавленные треки появятся здесь.</span></div>
@@ -86,6 +90,6 @@
   <input id="fileInput" type="file" accept=".mp3,.m4a,.aac,.wav,.flac,.ogg,.opus" multiple hidden>
   <div class="toast" id="toast"></div>
   <audio id="audio" preload="metadata"></audio>
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
